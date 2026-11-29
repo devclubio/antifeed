@@ -1,0 +1,14 @@
+=====================================================
+ AntiFeed — Firefox Installation Guide
+=====================================================
+
+1. Unzip this downloaded archive into a folder on your computer.
+
+2. Open Firefox and navigate to:
+   about:debugging#/runtime/this-firefox
+
+3. Click the "Load Temporary Add-on..." button.
+
+4. Select the "manifest.json" file inside this unzipped folder.
+
+5. Done! AntiFeed is now running in your Firefox browser.

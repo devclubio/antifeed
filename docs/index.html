@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntiFeed — Kill the Algorithm. Reclaim Your Mind.</title>
+  <meta name="description" content="The open-source neo-brutalist extension to eradicate YouTube Shorts, algorithmic recommendations, Playables, and live distraction loops." />
+  <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/devclubio/antifeed/main/icons/logo.svg" />
+  
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-subtle: #121212;
+      --surface-border: #222222;
+      --border-highlight: #333333;
+      --text: #ededed;
+      --text-muted: #888888;
+      --text-dim: #555555;
+      --white: #ffffff;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      selection-background-color: var(--white);
+      selection-color: var(--bg);
+    }
+
+    ::selection {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    /* Grid backdrop */
+    .bg-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 700px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 10%, #000 60%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Navigation */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--surface-border);
+      padding: 4px;
+      background: var(--surface);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+      font-size: 13px;
+      font-family: var(--font-mono);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      box-shadow: 2px 2px 0px rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-github:hover {
+      background: var(--surface-subtle);
+      border-color: var(--white);
+      color: var(--white);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: left;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--white);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      padding: 6px 12px;
+      margin-bottom: 24px;
+      box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.08);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(38px, 6.5vw, 76px);
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--white);
+      max-width: 900px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .hero-subtext {
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.55;
+      margin-bottom: 36px;
+    }
+
+    .cta-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 60px;
+    }
+
+    /* Neo-brutalist buttons */
+    .btn-brutal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: #000000;
+      border: 1px solid var(--white);
+      box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-white:hover {
+      background: #ededed;
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-dark {
+      background: var(--surface);
+      color: var(--white);
+      border: 1px solid var(--surface-border);
+      box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-dark:hover {
+      border-color: var(--white);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.18);
+    }
+
+    /* BEFORE & AFTER SHOWCASE */
+    .comparison-section {
+      padding: 40px 0 80px;
+    }
+
+    .section-header-compact {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    /* Interactive Switcher */
+    .switch-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      padding: 4px;
+      box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }
+
+    .tab-btn.active-before {
+      background: #261010;
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .tab-btn.active-after {
+      background: #062b1e;
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    /* Mockup Display Box */
+    .mockup-frame {
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--surface-border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #27272a;
+    }
+
+    .mockup-viewport {
+      padding: 32px 24px;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: #050505;
+      transition: all 0.25s ease;
+    }
+
+    /* BEFORE STATE ELEMENTS */
+    .view-before .yt-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .trap-box {
+      border: 1px solid #331515;
+      background: #140808;
+      padding: 14px;
+      position: relative;
+    }
+
+    .trap-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #fca5a5;
+      background: #450a0a;
+      padding: 2px 6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .trap-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fee2e2;
+      margin-bottom: 4px;
+    }
+
+    .trap-desc {
+      font-size: 11.5px;
+      color: #991b1b;
+      line-height: 1.35;
+    }
+
+    /* AFTER STATE ELEMENTS */
+    .view-after .clean-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      border: 1px dashed #14532d;
+      background: #021a10;
+    }
+
+    .clean-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #34d399;
+      background: #064e3b;
+      padding: 4px 12px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .clean-heading {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .clean-desc {
+      font-size: 14.5px;
+      color: #6ee7b7;
+      max-width: 540px;
+      line-height: 1.5;
+    }
+
+    .feed-preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .sub-item {
+      border: 1px solid #14532d;
+      background: #042416;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .sub-channel {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #34d399;
+      text-transform: uppercase;
+    }
+
+    .sub-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ecfdf5;
+      margin-top: 4px;
+    }
+
+    /* NEO-BRUTALIST FEATURES GRID */
+    .features-section {
+      padding: 60px 0 100px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .feature-card {
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      padding: 32px 28px;
+      transition: all 0.15s ease;
+      box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.05);
+      position: relative;
+    }
+
+    .feature-card:hover {
+      border-color: var(--white);
+      transform: translate(-3px, -3px);
+      box-shadow: 7px 7px 0px rgba(255, 255, 255, 0.15);
+    }
+
+    .card-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 750;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .card-body {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* STEP BY STEP INSTALLATION */
+    .install-box {
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      padding: 48px 40px;
+      box-shadow: 8px 8px 0px rgba(255, 255, 255, 0.06);
+      margin-bottom: 100px;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .step-col {
+      border-left: 2px solid var(--surface-border);
+      padding-left: 18px;
+    }
+
+    .step-number {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .step-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: #18181b;
+      padding: 2px 6px;
+      border: 1px solid #27272a;
+      color: var(--white);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 40px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    footer a:hover {
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <!-- Navbar -->
+    <header>
+      <a href="#" class="brand">
+        <img src="https://raw.githubusercontent.com/devclubio/antifeed/main/icons/logo.svg" alt="AntiFeed Logo" class="brand-logo" />
+        AntiFeed
+      </a>
+
+      <div class="nav-actions">
+        <a href="#comparison" style="color: var(--text-muted); text-decoration: none; font-size: 14px; font-family: var(--font-mono);">[ BEFORE / AFTER ]</a>
+        <a href="#features" style="color: var(--text-muted); text-decoration: none; font-size: 14px; font-family: var(--font-mono);">[ SPECS ]</a>
+        <a href="https://github.com/devclubio/antifeed" target="_blank" class="btn-github">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          STAR ON GITHUB
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>MOVEMENT // ATTENTION DEFENSE PROTOCOL</span>
+      </div>
+
+      <h1>KILL THE ALGORITHM.<br />RECLAIM YOUR MIND.</h1>
+      
+      <p class="hero-subtext">
+        YouTube was built for learning and entertainment. Today it functions like a casino designed to hijack your working memory. AntiFeed strips out the slot machines so you can study with uninterrupted intention.
+      </p>
+
+      <div class="cta-container">
+        <a href="https://github.com/devclubio/antifeed/releases/latest/download/antifeed-chrome.zip" class="btn-brutal btn-white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          DOWNLOAD CHROME / BRAVE / EDGE (.ZIP)
+        </a>
+
+        <a href="https://github.com/devclubio/antifeed/releases/latest/download/antifeed-firefox.zip" class="btn-brutal btn-dark">
+          DOWNLOAD FIREFOX (.ZIP)
+        </a>
+      </div>
+    </section>
+
+    <!-- BEFORE & AFTER SECTION -->
+    <section class="comparison-section" id="comparison">
+      <div class="section-header-compact">
+        <div>
+          <div class="section-label">Real-World Transformation</div>
+          <h2 class="section-title">BEFORE VS. AFTER</h2>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="switch-tabs">
+          <button type="button" class="tab-btn active-before" id="btnBefore" onclick="setMode('before')">
+            ✖ STANDARD YOUTUBE (EXPLOITATION)
+          </button>
+          <button type="button" class="tab-btn" id="btnAfter" onclick="setMode('after')">
+            ✔ WITH ANTIFEED (PROTECTED)
+          </button>
+        </div>
+      </div>
+
+      <!-- Mockup Window -->
+      <div class="mockup-frame">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <span id="mockupUrl">https://www.youtube.com/ (Home Feed &amp; Shorts Traps)</span>
+          <span id="mockupStatus" style="color: #f87171;">TRAPS ACTIVE: 4 FOUND</span>
+        </div>
+
+        <div class="mockup-viewport view-before" id="viewport">
+          <!-- Populated by JS toggle -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NEO-BRUTALIST FEATURES -->
+    <section class="features-section" id="features">
+      <div class="section-label">Architectural Specifications</div>
+      <h2 class="section-title">ENGINEERED FOR ZERO DISTRACTION</h2>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="card-id">01 / REELS &amp; SHORTS KILLER</div>
+          <h3 class="card-title">Block Shorts &amp; Navigation</h3>
+          <p class="card-body">
+            Scans and obliterates vertical Shorts shelves, search chips, and sidebar entry points before they paint to your screen. Direct <code>/shorts/</code> URLs are caught and replaced with a calm focus screen or standard player.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-id">02 / SUBSCRIBED ONLY MODE</div>
+          <h3 class="card-title">Pure Subscriptions Feed</h3>
+          <p class="card-body">
+            Bypasses YouTube's AI recommendation engine completely. Visiting <code>youtube.com</code> seamlessly lands you on your Subscriptions feed, showing only creators you deliberately chose to follow.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-id">03 / CASINO SUPPRESSION</div>
+          <h3 class="card-title">Zero YouTube Playables</h3>
+          <p class="card-body">
+            Destroys the "Playables" arcade carousel and sidebar navigation buttons. YouTube is for videos, not low-grade slot-machine browser games designed to burn your afternoon.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-id">04 / STREAM FILTER</div>
+          <h3 class="card-title">Block Live Streams &amp; Premieres</h3>
+          <p class="card-body">
+            Strips high-urgency neon "LIVE" badges, endless chats, and live premiere countdowns from search results and feeds so your focus stays on long-form lectures.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-id">05 / WATCH CANVAS</div>
+          <h3 class="card-title">Distraction-Free Theater</h3>
+          <p class="card-body">
+            Wipes out the entire recommendation sidebar (<code>#secondary</code>) and end-screen cards when watching a video. Centers the lecture on your screen with zero peripheral temptations.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="card-id">06 / PRIVACY PLEDGE</div>
+          <h3 class="card-title">100% Client-Side &amp; Offline</h3>
+          <p class="card-body">
+            No telemetry, no background analytics, no server pings. AntiFeed runs under 600 lines of plain JavaScript and CSS directly in your browser. Pure freedom.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALLATION -->
+    <div class="install-box">
+      <div class="section-label">Deploy in 15 Seconds</div>
+      <h2 class="section-title">HOW TO INSTALL UNPACKED</h2>
+
+      <div class="steps-row">
+        <div class="step-col">
+          <div class="step-number">STEP // 01</div>
+          <div class="step-heading">Download &amp; Unzip</div>
+          <div class="step-text">Download the release <code>.zip</code> above and extract it into a folder on your drive.</div>
+        </div>
+
+        <div class="step-col">
+          <div class="step-number">STEP // 02</div>
+          <div class="step-heading">Developer Mode</div>
+          <div class="step-text">Open <code>chrome://extensions</code> (or Brave/Edge) and turn on <b>Developer mode</b> toggle.</div>
+        </div>
+
+        <div class="step-col">
+          <div class="step-number">STEP // 03</div>
+          <div class="step-heading">Load Unpacked</div>
+          <div class="step-text">Click <b>Load unpacked</b> and select the extracted folder with <code>manifest.json</code>.</div>
+        </div>
+
+        <div class="step-col">
+          <div class="step-number">STEP // 04</div>
+          <div class="step-heading">Focus Activated</div>
+          <div class="step-text">Open YouTube. The algorithmic noise is gone. Study with pure focus.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div>ANTIFEED — AN OPEN-SOURCE ATTENTION DEFENSE PROTOCOL</div>
+      <div>
+        <a href="https://github.com/devclubio/antifeed" target="_blank">[ GITHUB REPO ]</a> &nbsp;•&nbsp; 
+        <a href="https://github.com/devclubio/antifeed/blob/main/LICENSE" target="_blank">[ MIT LICENSE ]</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const viewport = document.getElementById("viewport");
+    const mockupUrl = document.getElementById("mockupUrl");
+    const mockupStatus = document.getElementById("mockupStatus");
+    const btnBefore = document.getElementById("btnBefore");
+    const btnAfter = document.getElementById("btnAfter");
+
+    function renderBefore() {
+      viewport.className = "mockup-viewport view-before";
+      mockupUrl.textContent = "https://www.youtube.com/ (Exploitation Feed)";
+      mockupStatus.textContent = "TRAPS DETECTED: 4 ACTIVE";
+      mockupStatus.style.color = "#f87171";
+
+      viewport.innerHTML = `
+        <div class="trap-box">
+          <span class="trap-badge">⚠️ Algorithmic Rabbit Hole</span>
+          <div class="trap-title">YouTube Shorts Infinite Carousel</div>
+          <div class="trap-desc">Vertical autoplay reels designed to fracture working memory and hook dopamine loops.</div>
+        </div>
+
+        <div class="yt-hero-grid">
+          <div class="trap-box">
+            <span class="trap-badge">⚠️ Gamification Trap</span>
+            <div class="trap-title">YouTube Playables Carousel</div>
+            <div class="trap-desc">"Brain Up", "Twerk Race", instant arcade widgets to prevent you from studying.</div>
+          </div>
+          <div class="trap-box">
+            <span class="trap-badge">⚠️ High-Urgency Hook</span>
+            <div class="trap-title">LIVE Broadcasts &amp; Premiere Badges</div>
+            <div class="trap-desc">Flashing neon red countdowns pulling your attention away from scheduled tasks.</div>
+          </div>
+          <div class="trap-box">
+            <span class="trap-badge">⚠️ Peripheral Distraction</span>
+            <div class="trap-title">Endless Sidebar Recommendations</div>
+            <div class="trap-desc">Dozens of high-stimulus clickbait thumbnails while you try to watch a lecture.</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAfter() {
+      viewport.className = "mockup-viewport view-after";
+      mockupUrl.textContent = "https://www.youtube.com/feed/subscriptions (Pure Focus)";
+      mockupStatus.textContent = "ALL DISTRACTIONS SUPPRESSED: 100% FOCUS";
+      mockupStatus.style.color = "#34d399";
+
+      viewport.innerHTML = `
+        <div class="clean-zone">
+          <span class="clean-badge">✔ ATTENTION PROTECTED // PURE SUBSCRIPTIONS ACTIVE</span>
+          <div class="clean-heading">Zero Algorithms. Zero Casino Loops.</div>
+          <div class="clean-desc">
+            Algorithmic feeds, Shorts shelves, and Playables were wiped before rendering. You are seeing only videos from channels you consciously subscribed to.
+          </div>
+
+          <div class="feed-preview-strip">
+            <div class="sub-item">
+              <span class="sub-channel">MIT OpenCourseWare</span>
+              <div class="sub-title">Lecture 14: Dynamic Programming &amp; Optimization</div>
+            </div>
+            <div class="sub-item">
+              <span class="sub-channel">3Blue1Brown</span>
+              <div class="sub-title">Visualizing Neural Network Topology &amp; Attention</div>
+            </div>
+            <div class="sub-item">
+              <span class="sub-channel">Lex Fridman Podcast</span>
+              <div class="sub-title">Deep Dive: Systems Engineering &amp; Distributed Nodes</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMode(mode) {
+      if (mode === "before") {
+        btnBefore.className = "tab-btn active-before";
+        btnAfter.className = "tab-btn";
+        renderBefore();
+      } else {
+        btnBefore.className = "tab-btn";
+        btnAfter.className = "tab-btn active-after";
+        renderAfter();
+      }
+    }
+
+    // Default view
+    setMode("before");
+  </script>
+</body>
+</html>

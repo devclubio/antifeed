@@ -1,0 +1,22 @@
+=====================================================
+ AntiFeed — Chrome / Brave / Edge Installation Guide
+=====================================================
+
+1. Unzip this downloaded archive into a permanent folder 
+   on your computer (e.g. Documents/AntiFeed or Desktop/AntiFeed).
+   * Note: Do NOT delete this folder after installing!
+
+2. Open your browser and navigate to the Extensions page:
+   - Google Chrome: chrome://extensions
+   - Brave:         brave://extensions
+   - Microsoft Edge: edge://extensions
+   - Opera:         opera://extensions
+
+3. In the top-right corner, turn ON "Developer mode".
+
+4. Click the "Load unpacked" button in the top-left corner.
+
+5. Select this unzipped folder (the folder containing "manifest.json").
+
+6. Done! Click the Extensions icon (puzzle piece) in your browser
+   toolbar and pin AntiFeed for instant access.
