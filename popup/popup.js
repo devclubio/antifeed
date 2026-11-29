@@ -32,7 +32,7 @@
     const isEnabled = settings.enabled !== false;
     enabledToggleEl.checked = isEnabled;
     appEl.classList.toggle("is-paused", !isEnabled);
-    statusTextEl.textContent = isEnabled ? "Study Mode Active" : "Paused";
+    statusTextEl.textContent = isEnabled ? "Focus Mode Active" : "Paused";
 
     for (const btn of segButtons) {
       btn.classList.toggle("active", btn.dataset.action === settings.shortsUrlAction);
@@ -59,7 +59,7 @@
   enabledToggleEl.addEventListener("change", async () => {
     const enabled = enabledToggleEl.checked;
     appEl.classList.toggle("is-paused", !enabled);
-    statusTextEl.textContent = enabled ? "Study Mode Active" : "Paused";
+    statusTextEl.textContent = enabled ? "Focus Mode Active" : "Paused";
     await ext.storage.sync.set({ enabled });
   });
 

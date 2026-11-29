@@ -104,11 +104,11 @@
     const logo = document.createElement("img");
     logo.className = "ysb-focus-logo";
     logo.src = ext.runtime.getURL("icons/logo.svg");
-    logo.alt = "FocusTube Logo";
+    logo.alt = "AntiFeed Logo";
 
     const badge = document.createElement("div");
     badge.className = "ysb-focus-badge";
-    badge.textContent = "Study Focus Active";
+    badge.textContent = "Focus Active";
 
     const title = document.createElement("h1");
     title.className = "ysb-focus-title";
@@ -117,7 +117,7 @@
     const subtitle = document.createElement("p");
     subtitle.className = "ysb-focus-subtitle";
     subtitle.textContent =
-      "Short-form feeds are hidden so you can stay focused on your study session without getting pulled into a scroll loop.";
+      "Short-form feeds are hidden so you can stay focused on your learning session without getting pulled into a scroll loop.";
 
     const actions = document.createElement("div");
     actions.className = "ysb-focus-actions";

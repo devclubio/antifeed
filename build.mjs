@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execSync } from "node:child_process";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
@@ -28,7 +29,23 @@ function buildTarget(targetName, manifestFile) {
   }
 
   fs.copyFileSync(path.join(ROOT, manifestFile), path.join(outDir, "manifest.json"));
-  console.log(`Built ${targetName} -> ${outDir}`);
+  console.log(`✓ Built ${targetName} folder -> ${outDir}`);
+
+  // Generate release ZIP package
+  const zipPath = path.join(DIST, `antifeed-${targetName}.zip`);
+  if (fs.existsSync(zipPath)) {
+    fs.unlinkSync(zipPath);
+  }
+  try {
+    if (process.platform === "win32") {
+      execSync(`powershell -NoProfile -Command "Compress-Archive -Path '${outDir}\\*' -DestinationPath '${zipPath}' -Force"`);
+    } else {
+      execSync(`cd "${outDir}" && zip -qr "${zipPath}" .`);
+    }
+    console.log(`✓ Packaged release archive -> ${zipPath}`);
+  } catch (err) {
+    console.warn(`Could not create zip for ${targetName}:`, err.message);
+  }
 }
 
 buildTarget("chrome", "manifest.json");

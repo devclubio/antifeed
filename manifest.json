@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "FocusTube — YouTube Shorts Blocker",
-  "short_name": "FocusTube",
-  "version": "1.0.0",
-  "description": "Hide YouTube Shorts across feeds, search, sidebar, and the web player so you can study and stay focused without distractions.",
+  "name": "AntiFeed — YouTube Focus & Distraction Blocker",
+  "short_name": "AntiFeed",
+  "version": "1.1.0",
+  "description": "The open-source movement to reclaim your attention. Hide YouTube Shorts, algorithmic recommendations, Playables, live streams, and sidebar distractions.",
   "permissions": [
     "storage"
   ],
@@ -15,7 +15,7 @@
   },
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "FocusTube — YouTube Shorts Blocker",
+    "default_title": "AntiFeed — YouTube Focus & Distraction Blocker",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
