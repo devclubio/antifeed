@@ -1,0 +1,246 @@
+/* FocusTube — YouTube Shorts & Distraction Blocker
+   All hiding rules are scoped to html.ysb-enabled + feature classes
+   so toggling in the popup takes effect immediately without reloading. */
+
+/* 1. Shorts Blocking */
+html.ysb-enabled.ysb-block-shorts ytd-guide-entry-renderer:has(> a[title="Shorts"]),
+html.ysb-enabled.ysb-block-shorts ytd-guide-entry-renderer:has(> a[href^="/shorts"]),
+html.ysb-enabled.ysb-block-shorts ytd-mini-guide-entry-renderer:has(> a[title="Shorts"]),
+html.ysb-enabled.ysb-block-shorts ytd-mini-guide-entry-renderer:has(> a[href^="/shorts"]),
+html.ysb-enabled.ysb-block-shorts ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+html.ysb-enabled.ysb-block-shorts [data-ysb-surface="sidebar"],
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="home"] ytd-rich-shelf-renderer[is-shorts],
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer,
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="home"] ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="home"] ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="subscriptions"] ytd-rich-shelf-renderer[is-shorts],
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="subscriptions"] ytd-reel-shelf-renderer,
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="subscriptions"] ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="subscriptions"] ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-browse:not([page-subtype="channels"]) ytd-rich-shelf-renderer[is-shorts],
+html.ysb-enabled.ysb-block-shorts ytd-browse:not([page-subtype="channels"]) ytm-shorts-lockup-view-model,
+html.ysb-enabled.ysb-block-shorts ytd-browse:not([page-subtype="channels"]) ytm-shorts-lockup-view-model-v2,
+html.ysb-enabled.ysb-block-shorts ytm-reel-shelf-renderer,
+html.ysb-enabled.ysb-block-shorts ytm-rich-item-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts [data-ysb-surface="home"],
+html.ysb-enabled.ysb-block-shorts ytd-search ytd-reel-shelf-renderer,
+html.ysb-enabled.ysb-block-shorts ytd-search ytd-rich-shelf-renderer[is-shorts],
+html.ysb-enabled.ysb-block-shorts ytd-search grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.ysb-enabled.ysb-block-shorts ytd-search grid-shelf-view-model:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-search ytd-video-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-search ytm-shorts-lockup-view-model,
+html.ysb-enabled.ysb-block-shorts ytd-search ytm-shorts-lockup-view-model-v2,
+html.ysb-enabled.ysb-block-shorts ytd-search ytd-shelf-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytm-search ytm-video-with-context-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts [data-ysb-surface="search"],
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related ytd-reel-shelf-renderer,
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related ytd-rich-shelf-renderer[is-shorts],
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related ytd-compact-video-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related yt-lockup-view-model:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related ytm-shorts-lockup-view-model,
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related ytm-shorts-lockup-view-model-v2,
+html.ysb-enabled.ysb-block-shorts ytd-watch-flexy #related grid-shelf-view-model:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts .ytp-ce-element:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts .ytp-videowall-still[href*="/shorts/"],
+html.ysb-enabled.ysb-block-shorts [data-ysb-surface="watch"],
+html.ysb-enabled.ysb-block-shorts yt-tab-shape[tab-title="Shorts"],
+html.ysb-enabled.ysb-block-shorts tp-yt-paper-tab:has([href*="/shorts"]),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="channels"] ytd-reel-shelf-renderer,
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="channels"] ytd-rich-shelf-renderer[is-shorts],
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="channels"] ytd-rich-item-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts ytd-browse[page-subtype="channels"] ytd-grid-video-renderer:has(a[href*="/shorts/"]),
+html.ysb-enabled.ysb-block-shorts [data-ysb-surface="channel"] {
+  display: none !important;
+}
+
+/* 2. Block Recommendations (Show only Subscribed channels) */
+html.ysb-enabled.ysb-block-recommendations ytd-browse[page-subtype="home"] #contents,
+html.ysb-enabled.ysb-block-recommendations ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html.ysb-enabled.ysb-block-recommendations ytd-browse[page-subtype="home"] #primary,
+html.ysb-enabled.ysb-block-recommendations ytm-browse[page-subtype="home"] .tab-content,
+html.ysb-enabled.ysb-block-recommendations [data-ysb-surface="recommendations"] {
+  display: none !important;
+}
+
+/* 3. Block Live Streams */
+html.ysb-enabled.ysb-block-live ytd-rich-item-renderer:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live ytd-rich-item-renderer:has(.badge-style-type-live-now),
+html.ysb-enabled.ysb-block-live ytd-rich-item-renderer:has(a[href*="/live/"]),
+html.ysb-enabled.ysb-block-live ytd-rich-item-renderer:has([aria-label*="LIVE" i]),
+html.ysb-enabled.ysb-block-live ytd-video-renderer:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live ytd-video-renderer:has(.badge-style-type-live-now),
+html.ysb-enabled.ysb-block-live ytd-video-renderer:has(a[href*="/live/"]),
+html.ysb-enabled.ysb-block-live ytd-video-renderer:has([aria-label*="LIVE" i]),
+html.ysb-enabled.ysb-block-live ytd-grid-video-renderer:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live ytd-grid-video-renderer:has(.badge-style-type-live-now),
+html.ysb-enabled.ysb-block-live ytd-grid-video-renderer:has(a[href*="/live/"]),
+html.ysb-enabled.ysb-block-live ytd-compact-video-renderer:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live ytd-compact-video-renderer:has(.badge-style-type-live-now),
+html.ysb-enabled.ysb-block-live ytd-compact-video-renderer:has(a[href*="/live/"]),
+html.ysb-enabled.ysb-block-live yt-lockup-view-model:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live yt-lockup-view-model:has(.badge-style-type-live-now),
+html.ysb-enabled.ysb-block-live yt-lockup-view-model:has(a[href*="/live/"]),
+html.ysb-enabled.ysb-block-live ytm-rich-item-renderer:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live ytm-video-with-context-renderer:has([overlay-style="LIVE"]),
+html.ysb-enabled.ysb-block-live [data-ysb-surface="live"] {
+  display: none !important;
+}
+
+/* 4. Distraction Free Mode (Hide sidebar recommendations while watching video) */
+html.ysb-enabled.ysb-distraction-free ytd-watch-flexy #secondary,
+html.ysb-enabled.ysb-distraction-free ytd-watch-flexy #related,
+html.ysb-enabled.ysb-distraction-free ytm-watch #related,
+html.ysb-enabled.ysb-distraction-free ytm-item-section-renderer[section-identifier="related-items"],
+html.ysb-enabled.ysb-distraction-free .ytp-endscreen-content,
+html.ysb-enabled.ysb-distraction-free .ytp-ce-element {
+  display: none !important;
+}
+
+html.ysb-enabled.ysb-distraction-free ytd-watch-flexy:not([theater]):not([fullscreen]) #primary {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+}
+
+html.ysb-enabled.ysb-distraction-free ytd-watch-flexy:not([theater]):not([fullscreen]) #columns {
+  justify-content: center !important;
+}
+
+/* 5. Block YouTube Playables */
+html.ysb-enabled.ysb-block-playables ytd-rich-section-renderer:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables ytd-rich-shelf-renderer:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables grid-shelf-view-model:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables ytd-shelf-renderer:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables ytd-rich-item-renderer:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables ytd-guide-entry-renderer:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables ytd-guide-entry-renderer:has(a[title*="Playables" i]),
+html.ysb-enabled.ysb-block-playables ytd-mini-guide-entry-renderer:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables ytd-mini-guide-entry-renderer:has(a[title*="Playables" i]),
+html.ysb-enabled.ysb-block-playables ytd-browse[page-subtype="browse"]:has(a[href*="/playables"]),
+html.ysb-enabled.ysb-block-playables [data-ysb-surface="playables"] {
+  display: none !important;
+}
+
+/* Generic fallback for any element explicitly flagged by content.js */
+html.ysb-enabled [data-ysb-hidden="true"] {
+  display: none !important;
+}
+
+/* Shorts Player (/shorts/*) Suppression when active */
+html.ysb-enabled.ysb-block-shorts.ysb-shorts-blocked ytd-shorts,
+html.ysb-enabled.ysb-block-shorts.ysb-shorts-blocked ytd-reel-video-renderer,
+html.ysb-enabled.ysb-block-shorts.ysb-shorts-blocked ytm-shorts-player-page {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Focus Block Screen Overlay */
+#ysb-focus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at top, #1e1b4b 0%, #0b0e14 65%);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+.ysb-focus-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 32px;
+  border-radius: 20px;
+  background: rgba(24, 27, 36, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+.ysb-focus-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  display: block;
+}
+
+.ysb-focus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.ysb-focus-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.ysb-focus-subtitle {
+  margin: 0 0 26px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+.ysb-focus-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ysb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ysb-btn-primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.ysb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ysb-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}

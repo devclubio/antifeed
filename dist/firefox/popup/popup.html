@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusTube — Shorts &amp; Distraction Blocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/logo.svg" alt="FocusTube Logo" class="brand-logo" />
+        <div class="brand-text">
+          <h1 class="brand-title">FocusTube</h1>
+          <span class="brand-subtitle" id="statusText">Study Mode Active</span>
+        </div>
+      </div>
+
+      <label class="master-switch" title="Enable or pause FocusTube">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span class="master-slider"></span>
+      </label>
+    </header>
+
+    <!-- Stats Card -->
+    <section class="stats-card">
+      <div class="stats-info">
+        <span class="stats-label">Distractions Blocked</span>
+        <span class="stats-value" id="blockedCount">0</span>
+      </div>
+      <button type="button" class="reset-btn" id="resetStatsBtn" title="Reset counter">
+        Reset
+      </button>
+    </section>
+
+    <!-- Main Feature Toggles -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-title">Focus Controls</span>
+      </div>
+
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-label">Block shorts</span>
+            <span class="toggle-desc">Hide Shorts in feeds, search &amp; player</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="blockShorts" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-label">Block recommendations</span>
+            <span class="toggle-desc">Show only subscribed channels on home</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="blockRecommendations" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-label">Block Playables</span>
+            <span class="toggle-desc">Hide mini-games shelf &amp; sidebar link</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="blockPlayables" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-label">Block Live Streams</span>
+            <span class="toggle-desc">Hide live streams &amp; live badges</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="blockLiveStreams" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <div class="toggle-text">
+            <span class="toggle-label">Distraction free mode</span>
+            <span class="toggle-desc">Block sidebar recommendations while watching</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="distractionFree" />
+            <span class="slider"></span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Shorts Player Behavior -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-title">When opening a Shorts URL</span>
+      </div>
+      <div class="segmented" role="group" aria-label="Shorts URL action">
+        <button type="button" class="seg-btn active" data-action="block">
+          Focus Screen
+        </button>
+        <button type="button" class="seg-btn" data-action="watch">
+          Normal Player
+        </button>
+        <button type="button" class="seg-btn" data-action="home">
+          Go Home
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer-note">Works on youtube.com &amp; m.youtube.com</span>
+      <span class="footer-version">v1.1.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
