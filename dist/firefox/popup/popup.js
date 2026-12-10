@@ -72,7 +72,9 @@
 
   function updateSelectedBadge() {
     const count = selectedChannelSet.size;
-    selectedCountBadgeEl.textContent = `${count} selected`;
+    const total = subscribedChannels.length;
+    selectedCountBadgeEl.textContent =
+      total > 0 ? `${count} / ${total} selected` : `${count} selected`;
     clearChannelsBtn.disabled = count === 0;
   }
 

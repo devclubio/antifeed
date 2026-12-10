@@ -481,6 +481,14 @@ body {
   background: var(--surface-hover);
 }
 
+.channel-row:has(.channel-checkbox:checked) {
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.channel-row:has(.channel-checkbox:checked) .channel-name {
+  color: var(--text);
+}
+
 .channel-checkbox {
   width: 15px;
   height: 15px;
@@ -505,6 +513,16 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Focus accessibility */
+.reset-btn:focus-visible,
+.seg-btn:focus-visible,
+.mini-btn:focus-visible,
+.channels-status-btn:focus-visible,
+.channel-checkbox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Footer */
