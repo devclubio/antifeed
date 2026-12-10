@@ -7,6 +7,9 @@
   "permissions": [
     "storage"
   ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
   "browser_specific_settings": {
     "gecko": {
       "id": "antifeed@devclub.io",
@@ -36,6 +39,7 @@
   },
   "background": {
     "scripts": [
+      "scripts/youtube-api.js",
       "scripts/background.js"
     ]
   },
@@ -48,6 +52,7 @@
         "styles/shorts-blocker.css"
       ],
       "js": [
+        "scripts/youtube-api.js",
         "scripts/content.js"
       ],
       "run_at": "document_start"

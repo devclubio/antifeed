@@ -56,10 +56,21 @@
         <label class="toggle-row">
           <div class="toggle-text">
             <span class="toggle-label">Block recommendations</span>
-            <span class="toggle-desc">Show only subscribed channels on home</span>
+            <span class="toggle-desc">Redirect Home directly to Subscriptions</span>
           </div>
           <span class="switch">
             <input type="checkbox" data-setting="blockRecommendations" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row toggle-row-featured">
+          <div class="toggle-text">
+            <span class="toggle-label">View only selected channels on homepage</span>
+            <span class="toggle-desc">Show only chosen channels' videos &amp; playlists on Home</span>
+          </div>
+          <span class="switch">
+            <input type="checkbox" data-setting="selectedChannelsOnly" id="selectedChannelsToggle" />
             <span class="slider"></span>
           </span>
         </label>
@@ -96,6 +107,39 @@
             <span class="slider"></span>
           </span>
         </label>
+      </div>
+    </section>
+
+    <!-- Subscribed Channels Picker (visible when View only selected channels is enabled) -->
+    <section class="section channels-section" id="channelsSection" hidden>
+      <div class="section-header">
+        <div class="channels-title-wrap">
+          <span class="section-title">Subscribed Channels</span>
+          <span class="selected-badge" id="selectedCountBadge">0 selected</span>
+        </div>
+        <div class="channels-actions">
+          <button type="button" class="mini-btn" id="clearChannelsBtn" title="Uncheck all channels">
+            Clear
+          </button>
+          <button type="button" class="mini-btn" id="refreshChannelsBtn" title="Refresh subscribed channels">
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <div class="channels-panel">
+        <div class="channels-search-wrap">
+          <input
+            type="search"
+            id="channelSearchInput"
+            class="channels-search"
+            placeholder="Search subscribed channels..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="channels-status" id="channelsStatus" hidden></div>
+        <div class="channels-list" id="channelsList"></div>
       </div>
     </section>
 
